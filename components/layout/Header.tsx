@@ -1,17 +1,21 @@
 import React, { useState } from "react";
 import { ACCOMMODATION_TYPES } from "@/constants";
 
+import Link from "next/link";
+
 const Header: React.FC = () => {
   const [searchValue, setSearchValue] = useState("");
 
   return (
     <header className="sticky top-0 z-20 bg-white/90 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/70">
-      <div>
-        <div className="flex items-center justify-between gap-4">
-            <Link href="/" className="text-2xl font-semibold text-sky-700">
-            <a href="/" className="text-2xl font-semibold text-sky-700">
-              StayScape
-            </a>
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <Link href="/" className="text-2xl font-semibold text-sky-700">
+            StayScape
+          </Link>
+
+          <div className="relative flex-1 max-w-lg">
+            <label htmlFor="global-search" className="sr-only">
               Search properties
             </label>
             <input
@@ -44,6 +48,7 @@ const Header: React.FC = () => {
               </button>
             ))}
           </nav>
+        </div>
       </div>
     </header>
   );
